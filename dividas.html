@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Dívidas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <h1>Dívidas</h1>
+  <a href="index.html" class="voltar">⬅ Dashboard</a>
+</header>
+
+<main class="conteudo">
+
+  <!-- Formulário -->
+  <section class="card-bloco">
+    <h2>Adicionar Dívida</h2>
+    <div class="form-grid">
+      <input id="descricaoDivida" placeholder="Descrição da Dívida">
+      <input id="valorDivida" type="number" placeholder="Valor">
+      <input id="dataDivida" type="date">
+    </div>
+    <button class="btn-principal" id="btnAdicionar">Adicionar</button>
+  </section>
+
+  <!-- Lista de dívidas -->
+  <section class="card-bloco">
+    <h2>Dívidas Cadastradas</h2>
+    <div class="lista"></div>
+  </section>
+
+</main>
+
+<script>
+/* ===========================
+   DÍVIDAS - CORRIGIDO
+=========================== */
+
+// Pega ou cria array do LocalStorage
+let dividas = JSON.parse(localStorage.getItem('dividas') || '[]');
+
+// Salva no LocalStorage e atualiza dashboard se existir
+function salvarAtualizar(){
+  localStorage.setItem('dividas', JSON.stringify(dividas));
+  if(typeof atualizarDashboard === 'function'){
+    try {
+      atualizarDashboard();
+    } catch(e){
+      console.log("Dashboard não existe nesta página, ignorando...");
+    }
+  }
+}
+
+// Carregar cards
+function carregarDividas(){
+  const lista = document.querySelector('.lista');
+  lista.innerHTML='';
+  dividas.forEach((d,index)=>{
+    const card = document.createElement('div');
+    card.className='card-item';
+    card.innerHTML=`
+      <h3>${d.descricao}</h3>
+      <p>Valor: R$ ${parseFloat(d.valor).toFixed(2)}</p>
+      <p>Vencimento: ${d.data}</p>
+      <div class="acoes">
+        <button class="editar" onclick="editarDivida(${index})">Editar</button>
+        <button class="apagar" onclick="apagarDivida(${index})">Apagar</button>
+      </div>`;
+    lista.appendChild(card);
+  });
+}
+
+// Adicionar dívida
+function adicionarDivida(){
+  const descricao = document.getElementById('descricaoDivida').value.trim();
+  const valor = document.getElementById('valorDivida').value.trim();
+  const data = document.getElementById('dataDivida').value.trim();
+
+  if(!descricao || !valor || !data){
+    alert("Preencha todos os campos!");
+    return;
+  }
+
+  dividas.push({descricao,valor,data});
+  salvarAtualizar();
+  carregarDividas();
+
+  document.getElementById('descricaoDivida').value='';
+  document.getElementById('valorDivida').value='';
+  document.getElementById('dataDivida').value='';
+}
+
+// Editar dívida
+function editarDivida(index){
+  const d = dividas[index];
+  const descricao = prompt("Editar Descrição:", d.descricao);
+  const valor = prompt("Editar Valor:", d.valor);
+  const data = prompt("Editar Data (YYYY-MM-DD):", d.data);
+
+  if(descricao) d.descricao = descricao;
+  if(valor) d.valor = valor;
+  if(data) d.data = data;
+
+  salvarAtualizar();
+  carregarDividas();
+}
+
+// Apagar dívida
+function apagarDivida(index){
+  if(confirm("Deseja apagar esta dívida?")){
+    dividas.splice(index,1);
+    salvarAtualizar();
+    carregarDividas();
+  }
+}
+
+// Botão adicionar
+document.getElementById('btnAdicionar').addEventListener('click', adicionarDivida);
+
+// Inicializa cards
+carregarDividas();
+</script>
+<script src="auth.js"></script>
+<script src="dashboard.js"></script>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<button onclick="sair()">Sair</button>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Materiais</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <h1>Materiais</h1>
+  <a href="index.html" class="voltar">⬅ Dashboard</a>
+</header>
+
+<main class="conteudo">
+
+  <!-- Formulário -->
+  <section class="card-bloco">
+    <h2>Adicionar Material</h2>
+    <div class="form-grid">
+      <input id="nomeMaterial" placeholder="Nome do Material">
+      <input id="corMaterial" placeholder="Cor do Material">
+      <input id="quantidadeMaterial" type="number" placeholder="Quantidade">
+      <input id="descricaoMaterial" placeholder="Descrição">
+    </div>
+    <button class="btn-principal" id="btnAdicionar">Adicionar</button>
+  </section>
+
+  <!-- Lista de materiais -->
+  <section class="card-bloco">
+    <h2>Materiais Cadastrados</h2>
+    <div class="lista"></div>
+  </section>
+
+</main>
+
+<script>
+/* ===========================
+   MATERIAIS - COM QUANTIDADE
+=========================== */
+
+// Pega ou cria array do LocalStorage
+let materiais = JSON.parse(localStorage.getItem('materiais') || '[]');
+
+// Salva no LocalStorage e atualiza dashboard se existir
+function salvarAtualizar(){
+  localStorage.setItem('materiais', JSON.stringify(materiais));
+  if(typeof atualizarDashboard === 'function'){
+    try {
+      atualizarDashboard();
+    } catch(e){
+      console.log("Dashboard não existe nesta página, ignorando...");
+    }
+  }
+}
+
+// Carregar cards
+function carregarMateriais(){
+  const lista = document.querySelector('.lista');
+  lista.innerHTML='';
+  materiais.forEach((m,index)=>{
+    const card = document.createElement('div');
+    card.className='card-item';
+    card.innerHTML=`
+      <h3>${m.nome}</h3>
+      <p>Cor: ${m.cor}</p>
+      <p>Quantidade: ${m.quantidade}</p>
+      <p>Descrição: ${m.descricao}</p>
+      <div class="acoes">
+        <button class="editar" onclick="editarMaterial(${index})">Editar</button>
+        <button class="apagar" onclick="apagarMaterial(${index})">Apagar</button>
+      </div>`;
+    lista.appendChild(card);
+  });
+}
+
+// Adicionar material
+function adicionarMaterial(){
+  const nome = document.getElementById('nomeMaterial').value.trim();
+  const cor = document.getElementById('corMaterial').value.trim();
+  const quantidade = document.getElementById('quantidadeMaterial').value.trim();
+  const descricao = document.getElementById('descricaoMaterial').value.trim();
+
+  if(!nome || !cor || !quantidade){
+    alert("Preencha os campos obrigatórios: Nome, Cor e Quantidade!");
+    return;
+  }
+
+  materiais.push({nome,cor,quantidade,descricao});
+  salvarAtualizar();
+  carregarMateriais();
+
+  document.getElementById('nomeMaterial').value='';
+  document.getElementById('corMaterial').value='';
+  document.getElementById('quantidadeMaterial').value='';
+  document.getElementById('descricaoMaterial').value='';
+}
+
+// Editar material
+function editarMaterial(index){
+  const m = materiais[index];
+  const nome = prompt("Editar Nome:", m.nome);
+  const cor = prompt("Editar Cor:", m.cor);
+  const quantidade = prompt("Editar Quantidade:", m.quantidade);
+  const descricao = prompt("Editar Descrição:", m.descricao);
+
+  if(nome) m.nome = nome;
+  if(cor) m.cor = cor;
+  if(quantidade) m.quantidade = quantidade;
+  if(descricao) m.descricao = descricao;
+
+  salvarAtualizar();
+  carregarMateriais();
+}
+
+// Apagar material
+function apagarMaterial(index){
+  if(confirm("Deseja apagar este material?")){
+    materiais.splice(index,1);
+    salvarAtualizar();
+    carregarMateriais();
+  }
+}
+
+// Botão adicionar
+document.getElementById('btnAdicionar').addEventListener('click', adicionarMaterial);
+
+// Inicializa cards
+carregarMateriais();
+</script>
+<script src="auth.js"></script>
+<script src="dashboard.js"></script>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<button onclick="sair()">Sair</button>
+
+</body>
+</html>

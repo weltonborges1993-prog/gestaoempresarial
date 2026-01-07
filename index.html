@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Marcenaria</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1 class="titulo">Gestão da Marcenaria</h1>
+
+<div class="dashboard">
+
+  <a href="caixa.html" class="card">
+    <h2>Caixa</h2>
+    <p>Total Entradas: R$ <span id="totalEntradas">0.00</span></p>
+    <p>Total Saídas: R$ <span id="totalSaidas">0.00</span></p>
+    <p>Saldo: R$ <span id="saldo">0.00</span></p>
+  </a>
+
+  <a href="funcionarios.html" class="card">
+    <h2>Funcionários</h2>
+    <p>Total Salários: R$ <span id="totalSalarios">0.00</span></p>
+  </a>
+
+  <a href="materiais.html" class="card">
+    <h2>Materiais</h2>
+    <p>Total Itens: <span id="totalMateriais">0</span></p>
+  </a>
+
+  <a href="dividas.html" class="card">
+    <h2>Dívidas</h2>
+    <p>Total Dívidas: R$ <span id="totalDividas">0.00</span></p>
+  </a>
+
+</div>
+
+<section class="grafico">
+    <div class="grafico-area">
+  <canvas id="graficoPizza"></canvas>
+
+  <div class="legenda-pizza" id="legendaPizza">
+    <!-- legenda criada via JS -->
+  </div>
+</div>
+
+  <h2>Distribuição de Valores</h2>
+  <canvas id="graficoPizza" width="400" height="400"></canvas>
+</section>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

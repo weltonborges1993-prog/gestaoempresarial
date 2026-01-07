@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Caixa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <h1>Caixa</h1>
+  <a href="index.html" class="voltar">⬅ Dashboard</a>
+</header>
+
+<main class="conteudo">
+
+  <section class="card-bloco">
+    <h2>Adicionar Lançamento</h2>
+    <div class="form-grid">
+      <select id="tipo">
+        <option value="entrada">Entrada</option>
+        <option value="saida">Saída</option>
+      </select>
+      <input id="descricao" placeholder="Descrição">
+      <input id="valor" type="number" placeholder="Valor">
+      <input id="data" type="date">
+    </div>
+    <button class="btn-principal" onclick="adicionarItem()">Adicionar</button>
+  </section>
+
+  <section class="card-bloco">
+    <h2>Lançamentos</h2>
+    <div class="lista"></div>
+  </section>
+
+</main>
+
+<script src="dashboard.js"></script>
+<script src="script.js"></script>
+<script>
+let array = JSON.parse(localStorage.getItem('caixa')||'[]');
+
+function carregarCards(){
+  const lista = document.querySelector('.lista');
+  lista.innerHTML='';
+  array.forEach((l,index)=>{
+    const card=document.createElement('div');
+    card.className='card-item';
+    card.innerHTML=`
+      <h3>${l.tipo.toUpperCase()}</h3>
+      <p>Descrição: ${l.descricao}</p>
+      <p>Valor: R$ ${parseFloat(l.valor).toFixed(2)}</p>
+      <p>Data: ${l.data}</p>
+      <div class="acoes">
+        <button class="editar" onclick="editar(${index})">Editar</button>
+        <button class="apagar" onclick="apagar(${index})">Apagar</button>
+      </div>`;
+    lista.appendChild(card);
+  });
+  atualizarDashboard();
+}
+
+function adicionarItem(){
+  const tipo=document.getElementById('tipo').value;
+  const descricao=document.getElementById('descricao').value;
+  const valor=document.getElementById('valor').value;
+  const data=document.getElementById('data').value;
+  if(!descricao||!valor||!data){alert("Preencha todos os campos!"); return;}
+  array.push({tipo,descricao,valor,data});
+  localStorage.setItem('caixa',JSON.stringify(array));
+  carregarCards();
+  document.getElementById('descricao').value='';
+  document.getElementById('valor').value='';
+  document.getElementById('data').value='';
+}
+
+function apagar(index){
+  if(confirm("Deseja apagar este item?")){
+    array.splice(index,1);
+    localStorage.setItem('caixa',JSON.stringify(array));
+    carregarCards();
+  }
+}
+
+function editar(index){
+  const item=array[index];
+  const descricao=prompt("Editar descrição:",item.descricao);
+  const valor=prompt("Editar valor:",item.valor);
+  const data=prompt("Editar data:",item.data);
+  if(descricao)item.descricao=descricao;
+  if(valor)item.valor=valor;
+  if(data)item.data=data;
+  localStorage.setItem('caixa',JSON.stringify(array));
+  carregarCards();
+}
+
+carregarCards();
+
+
+</script>
+<script src="dashboard.js"></script>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<button onclick="sair()">Sair</button>
+
+</body>
+</html>

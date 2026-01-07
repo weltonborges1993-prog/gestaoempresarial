@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Funcionários</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <h1>Funcionários</h1>
+  <a href="index.html" class="voltar">⬅ Dashboard</a>
+</header>
+
+<main class="conteudo">
+
+  <!-- Formulário -->
+  <section class="card-bloco">
+    <h2>Adicionar Funcionário</h2>
+    <div class="form-grid">
+      <input id="nome" placeholder="Nome do Funcionário">
+      <input id="salario" type="number" placeholder="Salário">
+      <select id="tipoPagamento">
+        <option value="mensal">Mensal</option>
+        <option value="quinzena">Quinzena</option>
+        <option value="semanal">Semanal</option>
+      </select>
+    </div>
+    <button class="btn-principal" id="btnAdicionar">Adicionar</button>
+  </section>
+
+  <!-- Lista de funcionários -->
+  <section class="card-bloco">
+    <h2>Funcionários Cadastrados</h2>
+    <div class="lista"></div>
+  </section>
+
+</main>
+
+<script>
+/* ===========================
+   FUNCIONÁRIOS - CORRIGIDO
+=========================== */
+
+// Pega ou cria array do LocalStorage
+let funcionarios = JSON.parse(localStorage.getItem('funcionarios') || '[]');
+
+// Função para salvar e atualizar dashboard se existir
+function salvarAtualizar(){
+  localStorage.setItem('funcionarios', JSON.stringify(funcionarios));
+  if(typeof atualizarDashboard === 'function'){
+    try {
+      atualizarDashboard();
+    } catch(e){
+      console.log("Dashboard não existe nesta página, ignorando...");
+    }
+  }
+}
+
+// Carregar cards
+function carregarFuncionarios(){
+  const lista = document.querySelector('.lista');
+  lista.innerHTML='';
+  funcionarios.forEach((f,index)=>{
+    const card = document.createElement('div');
+    card.className='card-item';
+    card.innerHTML=`
+      <h3>${f.nome}</h3>
+      <p>Salário: R$ ${parseFloat(f.salario).toFixed(2)}</p>
+      <p>Tipo de Pagamento: ${f.tipoPagamento}</p>
+      <div class="acoes">
+        <button class="editar" onclick="editarFuncionario(${index})">Editar</button>
+        <button class="apagar" onclick="apagarFuncionario(${index})">Apagar</button>
+      </div>`;
+    lista.appendChild(card);
+  });
+}
+
+// Adicionar funcionário
+function adicionarFuncionario(){
+  const nome = document.getElementById('nome').value.trim();
+  const salario = document.getElementById('salario').value.trim();
+  const tipoPagamento = document.getElementById('tipoPagamento').value;
+
+  if(!nome || !salario){
+    alert("Preencha todos os campos!");
+    return;
+  }
+
+  funcionarios.push({nome,salario,tipoPagamento});
+  salvarAtualizar();
+  carregarFuncionarios();
+
+  document.getElementById('nome').value='';
+  document.getElementById('salario').value='';
+  document.getElementById('tipoPagamento').value='mensal';
+}
+
+// Editar funcionário
+function editarFuncionario(index){
+  const f = funcionarios[index];
+  const nome = prompt("Editar Nome:", f.nome);
+  const salario = prompt("Editar Salário:", f.salario);
+  const tipoPagamento = prompt("Editar Tipo de Pagamento (mensal/quinzena/semanal):", f.tipoPagamento);
+
+  if(nome) f.nome = nome;
+  if(salario) f.salario = salario;
+  if(tipoPagamento) f.tipoPagamento = tipoPagamento;
+
+  salvarAtualizar();
+  carregarFuncionarios();
+}
+
+// Apagar funcionário
+function apagarFuncionario(index){
+  if(confirm("Deseja apagar este funcionário?")){
+    funcionarios.splice(index,1);
+    salvarAtualizar();
+    carregarFuncionarios();
+  }
+}
+
+// Botão adicionar
+document.getElementById('btnAdicionar').addEventListener('click', adicionarFuncionario);
+
+// Inicializa os cards
+carregarFuncionarios();
+</script>
+<script src="auth.js"></script>
+<script src="dashboard.js"></script>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<button onclick="sair()">Sair</button>
+
+
+</body>
+</html>

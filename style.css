@@ -1,0 +1,235 @@
+body {
+  font-family: 'Arial', sans-serif;
+  background: #f4f4f9;
+  margin: 0;
+  padding: 0 20px;
+}
+
+h1.titulo {
+  text-align: center;
+  margin: 30px 0;
+  color: #333;
+}
+/* Dashboard H1 */
+h1.titulo {
+  font-size: 2.5rem;           /* Tamanho grande */
+  font-weight: 900;            /* Negrito */
+  color: #1a1a1a;              /* Cor escura, você pode mudar */
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.3); /* Sombra do texto */
+  letter-spacing: 1px;         /* Espaçamento entre letras */
+  margin-bottom: 20px;
+  transition: transform 0.3s;  /* Pequena animação */
+}
+
+h1.titulo {
+  transform: translateY(-3px); /* Efeito sutil ao passar mouse */
+}
+
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-decoration: none;
+  color: #333;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.card p {
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+.grafico {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  max-width: 600px;
+  margin: 0 auto 40px auto;
+}
+
+main.conteudo {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.card-bloco {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+  animation: fadeIn 0.4s ease;
+}
+
+.card-bloco h2 {
+  margin-top: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+input, select {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+}
+
+input:focus, select:focus {
+  border-color: #2196f3;
+  box-shadow: 0 0 6px rgba(33, 150, 243, 0.4);
+  outline: none;
+}
+
+button.btn-principal {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2196f3, #21cbf3);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button.btn-principal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(33,150,243,0.4);
+}
+
+.card-item {
+  background: #d8d1d1;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  margin-bottom: 15px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card-item h3 {
+  margin: 0 0 5px 0;
+}
+
+.acoes {
+  margin-top: 10px;
+}
+
+.acoes button {
+  margin-right: 5px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.acoes button:hover {
+  opacity: 0.8;
+}
+
+.editar {
+  background: #ff9800;
+  color: white;
+}
+
+.apagar {
+  background: #f44336;
+  color: white;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+header.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+header.topo a.voltar {
+  text-decoration: none;
+  background: #2196f3;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+header.topo a.voltar:hover {
+  opacity: 0.9;
+}
+.grafico-area {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.legenda-pizza {
+  background: #fff;
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  min-width: 220px;
+}
+
+.legenda-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.legenda-item:last-child {
+  margin-bottom: 0;
+}
+
+.legenda-cor {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.legenda-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legenda-valor {
+  font-weight: 700;
+}
